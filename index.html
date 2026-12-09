@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
+        <meta name="description" content="GIS final lab report: three maps and the problems they solved." />
         <meta name="author" content="Liv Lopez" />
         <title>Lab Report Finals</title>
         <!-- Favicon-->
@@ -43,16 +43,17 @@
 
                     <!-- Map 1 (featured card)-->
                     <div class="card mb-4">
-                        <a href="#!"><img class="card-img-top" src="assets/map1.jpg" alt="EDIT: describe Map 1" /></a>
+                        <img class="card-img-top" src="assets/map1.jpg" alt="Map of candidate sites for a new healthy food store that meet all siting criteria" />
                         <div class="card-body">
-                            <div class="small text-muted">Problem type: [e.g. Suitability analysis]</div>
-                            <h2 class="card-title">[Map 1 title]</h2>
-                            <p class="card-text">[Write 4-6 sentences telling the story of this map: the problem, why it mattered, the data you used, what the map shows, and what it solved or partially solved.]</p>
+                            <div class="small text-muted">Problem type: Site suitability analysis</div>
+                            <h2 class="card-title">Where should a new healthy food store go?</h2>
+                            <p class="card-text">A city government wanted to encourage a new store selling healthy foods, but the site had to be inside an area targeted for investment, accessible by public transit, and away from existing farmers markets and Healthy Corner Store Initiative corner stores. I turned those requirements into layers and combined them in a single analysis. Transit stations were buffered by 2,000 feet and existing food sources by 1,200 feet, then I used union, intersect and erase so that only land meeting every condition remained. The result was five candidate areas, ranging from about 4,000 to just over 4 million square feet. After projecting everything into a common coordinate system and calculating polygon areas, I recommended Area 1: it sits in an empowerment zone, is within 2,000 feet of transit, is more than 1,200 feet from any competing food source, and is the largest contiguous area, which gives the city the best chance of securing a suitable property.</p>
                             <h3 class="h6 fw-bold mt-3">GIS tools and skills</h3>
                             <ul class="mb-0">
-                                <li>[Tool or skill]</li>
-                                <li>[Tool or skill]</li>
-                                <li>[Tool or skill]</li>
+                                <li>Buffer, Union, Intersect and Erase for multi-criteria site selection</li>
+                                <li>Multipart to Singlepart to separate candidate areas</li>
+                                <li>Projecting layers into a common coordinate system (State Plane, feet)</li>
+                                <li>Calculate Geometry to measure area in square feet and rank sites</li>
                             </ul>
                         </div>
                     </div>
@@ -61,30 +62,34 @@
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="card mb-4">
-                                <a href="#!"><img class="card-img-top" src="assets/map2.jpg" alt="EDIT: describe Map 2" /></a>
+                                <img class="card-img-top" src="assets/map2.jpg" alt="Map of high-risk areas for poisonous drinking water in Flint, Michigan, by ward" />
                                 <div class="card-body">
-                                    <div class="small text-muted">Problem type: [type]</div>
-                                    <h2 class="card-title h4">[Map 2 title]</h2>
-                                    <p class="card-text">[Write 4-6 sentences telling the story of this map.]</p>
+                                    <div class="small text-muted">Problem type: Risk / overlay analysis</div>
+                                    <h2 class="card-title h4">Who is most at risk from poisonous tap water in Flint?</h2>
+                                    <p class="card-text">Flint, Michigan's water crisis raised a pressing question: who is most at risk of drinking poisonous tap water? I treated risk as the overlap of three hazards: proximity to high-emission facilities, proximity to rivers, and lead water lines. I buffered the high-emission facilities and the rivers by 0.5 miles, buffered the lead lines, and intersected the three layers to isolate one high-risk area. I then intersected that area with the city's wards and calculated the high-risk area in each ward in square miles so wards could be compared. The map partly solves the problem: it shows where the hazards stack up, but it can't say which individual households are actually affected.</p>
                                     <h3 class="h6 fw-bold mt-3">GIS tools and skills</h3>
                                     <ul class="mb-0">
-                                        <li>[Tool or skill]</li>
-                                        <li>[Tool or skill]</li>
+                                        <li>Buffer and Intersect for overlay analysis</li>
+                                        <li>Projecting layers before measuring distance and area</li>
+                                        <li>Calculate Geometry (square miles) to summarize risk by ward</li>
+                                        <li>Documenting a multi-step workflow</li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-6">
                             <div class="card mb-4">
-                                <a href="#!"><img class="card-img-top" src="assets/map3.jpg" alt="EDIT: describe Map 3" /></a>
+                                <img class="card-img-top" src="assets/map3.jpg" alt="Choropleth maps of homicide density and Airbnb listings and prices by Chicago police district" />
                                 <div class="card-body">
-                                    <div class="small text-muted">Problem type: [type]</div>
-                                    <h2 class="card-title h4">[Map 3 title]</h2>
-                                    <p class="card-text">[Write 4-6 sentences telling the story of this map.]</p>
+                                    <div class="small text-muted">Problem type: Spatial pattern comparison</div>
+                                    <h2 class="card-title h4">Homicides and Airbnbs across Chicago's police districts</h2>
+                                    <p class="card-text">I wanted to know whether the patterns of homicides, Airbnb listings and Airbnb prices line up across Chicago's police districts. After reprojecting the data into a common coordinate system, I used Select by Attribute and Summarize to count homicides, count listings and calculate the average price in each district. I joined those summaries to the district boundaries using the relational data model, then built choropleth maps so the three patterns can be read against each other. Average nightly prices range from about $21 in District 7 to about $215 in District 18, which shows how uneven the market is across the city. District-level maps help describe where these patterns overlap, but they can't show cause or what happens inside a district.</p>
                                     <h3 class="h6 fw-bold mt-3">GIS tools and skills</h3>
                                     <ul class="mb-0">
-                                        <li>[Tool or skill]</li>
-                                        <li>[Tool or skill]</li>
+                                        <li>Reprojecting data into a common CRS</li>
+                                        <li>Select by Attribute and Summarize</li>
+                                        <li>Table joins with the relational data model</li>
+                                        <li>Choropleth mapping and layout design</li>
                                     </ul>
                                 </div>
                             </div>
@@ -97,18 +102,18 @@
                     <!-- About widget-->
                     <div class="card mb-4">
                         <div class="card-header">About this page</div>
-                        <div class="card-body">[2-3 sentences: what you accomplished in this class and what you can do in a GIS framework.]</div>
+                        <div class="card-body">This course taught me to turn a question into a spatial problem, pick the right data and tools, and tell the story with a clean map. These three maps show the range: choosing a site, mapping risk, and comparing patterns across a city.</div>
                     </div>
                     <!-- Skills widget-->
                     <div class="card mb-4" id="skills">
                         <div class="card-header">Skills I learned</div>
                         <div class="card-body">
                             <ul class="mb-0">
-                                <li>Framing a spatial problem</li>
-                                <li>Finding and cleaning data</li>
-                                <li>[Geoprocessing tools you used]</li>
-                                <li>[Spatial analysis methods]</li>
-                                <li>Cartographic design and visual hierarchy</li>
+                                <li>Select by Attribute and Select by Location</li>
+                                <li>Map projections and coordinate systems</li>
+                                <li>Buffer, Union, Intersect and Erase</li>
+                                <li>Summarize and table joins</li>
+                                <li>Choropleth maps, legends, scale bars and north arrows</li>
                                 <li>Telling a story with maps</li>
                             </ul>
                         </div>
