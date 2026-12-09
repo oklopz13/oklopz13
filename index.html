@@ -10,6 +10,59 @@
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="css/styles.css" rel="stylesheet" />
+        <!-- Pastel theme overrides (delete this block to return to the original colors)-->
+        <style>
+            :root {
+                --ink: #3f3551;
+                --ink-soft: #6b6080;
+                --lavender: #d9c9ee;
+                --blush: #fde0e8;
+                --mint: #d7f0e3;
+                --sky: #d4e8f7;
+                --butter: #fff3cf;
+                --accent: #7a5ea8;
+            }
+            body { background-color: #fbf8fd; color: var(--ink); }
+            a { color: var(--accent); }
+            a:hover { color: #5c4288; }
+
+            /* Navbar and footer */
+            .bg-dark { background-color: var(--lavender) !important; }
+            .navbar-dark .navbar-brand { color: var(--ink); font-weight: 700; }
+            .navbar-dark .navbar-nav .nav-link { color: var(--ink-soft); }
+            .navbar-dark .navbar-nav .nav-link:hover { color: var(--ink); }
+            .navbar-dark .navbar-nav .nav-link.active { color: var(--ink); font-weight: 700; }
+            .navbar-dark .navbar-toggler { border-color: rgba(63, 53, 81, 0.35); }
+            .navbar-dark .navbar-toggler-icon {
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%233f3551' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+            }
+            footer .text-white { color: var(--ink) !important; }
+
+            /* Header banner */
+            header.bg-light {
+                background: linear-gradient(135deg, var(--blush) 0%, var(--lavender) 50%, var(--sky) 100%) !important;
+                border-bottom: 0 !important;
+            }
+            header h1 { color: var(--ink); }
+            header .lead { color: var(--ink-soft); }
+
+            /* Cards */
+            .card {
+                background: #ffffff;
+                border: 1px solid #efe7f7;
+                border-radius: 1rem;
+                overflow: hidden;
+                box-shadow: 0 6px 20px rgba(122, 94, 168, 0.10);
+            }
+            .card-title { color: var(--ink); }
+            .card .text-muted { color: var(--accent) !important; font-weight: 600; letter-spacing: 0.02em; }
+            .card-header { color: var(--ink); font-weight: 700; border-bottom: 0; }
+            .col-lg-4 .card:nth-of-type(1) .card-header { background-color: var(--blush); }
+            .col-lg-4 .card:nth-of-type(2) .card-header { background-color: var(--mint); }
+            .col-lg-4 .card:nth-of-type(3) .card-header { background-color: var(--sky); }
+            .card-body h3 { color: var(--ink); }
+            .card-body ul li::marker { color: var(--accent); }
+        </style>
     </head>
     <body>
         <!-- Responsive navbar-->
@@ -124,7 +177,7 @@
                         <div class="card-body">
                             Liv Lopez<br />
                             Temple University, Philadelphia, PA<br />
-                            <a href="mailto:you@temple.edu">tuj84627@temple.edu</a><br />
+                            <a href="mailto:you@temple.edu">you@temple.edu</a><br />
                             <a href="#!">LinkedIn</a> &middot; <a href="#!">Resume</a>
                         </div>
                     </div>
